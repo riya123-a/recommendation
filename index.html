@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Book Recommender</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .book {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #paywall {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding-top: 200px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📚 Smart Book Recommendation</h1>
+<p style="color:white;">Read free books (2 hours/day limit)</p>
+
+<div class="container">
+
+<div class="book"><h3>Pride and Prejudice</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/1342/1342-h/1342-h.htm')">Read</button></div>
+
+<div class="book"><h3>Alice in Wonderland</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/11/11-h/11-h.htm')">Read</button></div>
+
+<div class="book"><h3>Moby Dick</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/2701/2701-h/2701-h.htm')">Read</button></div>
+
+<div class="book"><h3>Frankenstein</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/84/84-h/84-h.htm')">Read</button></div>
+
+<div class="book"><h3>Dracula</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/345/345-h/345-h.htm')">Read</button></div>
+
+<div class="book"><h3>Sherlock Holmes</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/1661/1661-h/1661-h.htm')">Read</button></div>
+
+<div class="book"><h3>The Time Machine</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/35/35-h/35-h.htm')">Read</button></div>
+
+<div class="book"><h3>Treasure Island</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/120/120-h/120-h.htm')">Read</button></div>
+
+<div class="book"><h3>Peter Pan</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/16/16-h/16-h.htm')">Read</button></div>
+
+<div class="book"><h3>The Jungle Book</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/236/236-h/236-h.htm')">Read</button></div>
+
+<div class="book"><h3>Little Women</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/514/514-h/514-h.htm')">Read</button></div>
+
+<div class="book"><h3>Grimm Fairy Tales</h3>
+<button onclick="openBook('https://www.gutenberg.org/files/2591/2591-h/2591-h.htm')">Read</button></div>
+
+</div>
+
+<!-- Paywall -->
+<div id="paywall">
+    <h2>⏳ Free limit over!</h2>
+    <p>You used your 2 hours free reading.</p>
+    <button onclick="unlock()">Pay ₹99 to continue</button>
+</div>
+
+<script>
+let totalTime = localStorage.getItem("time") || 0;
+
+function openBook(link) {
+    if (totalTime >= 120) {
+        document.getElementById("paywall").style.display = "block";
+        return;
+    }
+
+    window.open(link, "_blank");
+
+    let timer = setInterval(() => {
+        totalTime++;
+        localStorage.setItem("time", totalTime);
+
+        if (totalTime >= 120) {
+            clearInterval(timer);
+            document.getElementById("paywall").style.display = "block";
+        }
+    }, 60000);
+}
+
+function unlock() {
+    alert("Payment Successful (Demo)");
+    totalTime = 0;
+    localStorage.setItem("time", 0);
+    document.getElementById("paywall").style.display = "none";
+}
+</script>
+
+</body>
+</html>
